@@ -43,9 +43,9 @@ function buildWorld(){
  for(let side of [-1,1]){box(.18,.16,120,0xcfa35f,side*10,.08,-54);for(let z=0;z>-114;z-=8){for(let k=0;k<2;k++){let x=side*(10.7+rand(z*3+k)*3);sphere(.18,k?0xffa642:0xffe27c,x,.22,z+rand(z+k)*4)}}}
  // Low-cost acacia silhouettes and varied vegetation leave room for the racers.
  for(let z=6;z>-125;z-=5){for(let side of [-1,1]){let n=z*13+side*9,x=side*(16+rand(n)*27);let trunk=box(.48,4,.48,0x71513b,x,2,z);trunk.rotation.z=(rand(n+2)-.5)*.18;for(let q=0;q<3;q++){let crown=sphere(2+rand(n+q)*1.2,course.id==='jungle'?0x397c43:(q===0?0x5c8b45:0x799e51),x+(q-1)*1.45,4.4+rand(n+q+3),z);crown.scale.y=.38}if(rand(n+4)>.35){sphere(.75,0x87aa4b,x+3,.45,z+2)}}}
- // A few scanned plants add detail without loading an entire forest on the iPad.
+ // A few plant models add detail without loading an entire forest on the iPad.
  for(let i=0;i<32;i++){let source=foliageSources[i%2?'wild_rooibos_bush':'grass_medium_01'];if(!source)continue;let o=source.clone();let side=i%4<2?-1:1;o.position.set(side*(11.2+rand(i+19)*8),.03,-4-i*3.4);o.rotation.y=rand(i+12)*6.28;o.scale.setScalar(i%2?1.4:3.5);world.add(o)}
- // Real scanned South African rocks from Poly Haven, kept to a small number for mobile.
+ // South African rock models from Poly Haven, kept to a small number for mobile.
  if(rockSource){for(let i=0;i<10;i++){let o=rockSource.clone(true);let side=i%2?1:-1;o.position.set(side*(13+rand(i+22)*9),.02,-8-i*11);let scale=.7+rand(i+30)*.9;o.scale.setScalar(scale);o.rotation.y=rand(i+1)*6.28;o.traverse(c=>{if(c.isMesh){c.castShadow=true;c.receiveShadow=true}});world.add(o)}}
  for(let j=1;j<7;j++){let z=-j*16;if($('#hazards').value==='open'&&j%2)continue;for(let lane=0;lane<4;lane++){let x=(lane-1.5)*4.6;if($('#hazards').value==='maze'){sphere(.72,0x9d8b6e,x+.8,.45,z);sphere(.42,0xb3a489,x-.2,.3,z)}else{let log=box(2.8,.4,.5,0x805038,x,.25,z);log.rotation.y=.1;for(let dx of [-1,1])sphere(.25,0xd1a078,x+dx,.27,z)}}}
  // Colourful start gate.
